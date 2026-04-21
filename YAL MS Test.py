@@ -3,8 +3,8 @@ import random
 
 def main(event):
     try:
-        # Get Event ID (adjust property name if needed)
-        event_id = event["inputFields"].get("event_id")
+        # Getting Event ID 
+        hs_object_id = event["inputFields"].get("hs_object_id")
 
         # Current timestamp (seconds)
         timestamp = int(time.time())
@@ -13,7 +13,7 @@ def main(event):
         random4 = random.randint(1000, 9999)
 
         # Build registration code
-        registration_code = f"EVT-{event_id}-{timestamp}-{random4}"
+        registration_code = f"EVT-{hs_object_id}-{timestamp}-{random4}"
 
         return {
             "outputFields": {
